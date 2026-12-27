@@ -124,21 +124,22 @@ function buildSettings(){
  const ownBB=$("sbb").value!==""?Math.max(0,v('bb')-v('sbb')):v('bb');
  const ownRB=$("srb").value!==""?Math.max(0,v('rb')-v('srb')):v('rb');
  const ratePct=(n,d)=>d>0?`${(n/d*100).toFixed(1)}%`:'—';
+ const rateOdds=(n,d)=>d>0&&n>0?`1/${(d/n).toFixed(1)}（1Gあたり）`:d>0?'出現なし（0回）':'算出不可（対象ゲームなし）';
  const item=(name,value,second)=>`<div class="aux-item"><div class="aux-line"><span>${name}</span><b>${value}</b></div><div class="aux-line secondary">${second}</div></div>`;
  const colors=(ids,names)=>ids.map((id,i)=>{const key=({青:'blue',黄:'yellow',緑:'green',紫:'purple',赤:'red',虹:'rainbow'})[names[i]]||'blue';return `<span class="color-chip chip-${key}"><i></i>${names[i]} ${v(id)}回</span>`;}).join('');
  const rows=p.map((x,i)=>`<div class="row"><span>設定${m.labels[i]}</span><b>${x.toFixed(1)}%</b></div><div class="bar"><i style="width:${x}%"></i></div>`).join('');
  let extra='';
  extra+=item('通常時ベル',`${v('bell')}回`, `着席後 ${ownG}Gに対して ${ratePct(v('bell'),ownG)}（出現率）`);
  if(isV){
-  extra+=item('BIG前半スイカ',`${v('vSw')}回`,`着席後BIG ${ownBB}回に対して ${ratePct(v('vSw'),ownBB*14)}（1Gあたり）`);
+  extra+=item('BIG前半スイカ',`${v('vSw')}回`,`出現確率 ${rateOdds(v('vSw'),ownBB*14)}`);
   extra+=item('BIG後半サイドランプ',`${['vBlue','vYellow','vGreen','vRed','vRainbow'].reduce((a,id)=>a+v(id),0)}回`,`色別：${colors(['vBlue','vYellow','vGreen','vRed','vRainbow'],['青','黄','緑','赤','虹'])}`);
-  extra+=item('REG中スイカ',`${v('vRegSw')}回`,`着席後REG ${ownRB}回に対して ${ratePct(v('vRegSw'),ownRB*8)}（1Gあたり）`);
+  extra+=item('REG中スイカ',`${v('vRegSw')}回`,`出現確率 ${rateOdds(v('vRegSw'),ownRB*8)}`);
   extra+=item('BIG後ハイビスカス',`${['vBBBlue','vBBYellow','vBBGreen','vBBPurple','vBBRainbow'].reduce((a,id)=>a+v(id),0)}回`,`色別：${colors(['vBBBlue','vBBYellow','vBBGreen','vBBPurple','vBBRainbow'],['青','黄','緑','紫','虹'])}`);
   const regHibiscusIds=['vRBBlue','vRBYellow','vRBGreen','vRBPurple','vRBRainbow'];
   const regHibiscusNames=['青','黄','緑','紫','虹'];
   extra+=item('REG後ハイビスカス',`${regHibiscusIds.reduce((a,id)=>a+v(id),0)}回`,`色別：${colors(regHibiscusIds,regHibiscusNames)}`);
  }else{
-  extra+=item('BIG中スイカ',`${v('sw')}回`,`着席後BIG ${ownBB}回に対して ${ratePct(v('sw'),ownBB*20)}（1Gあたり）`);
+  extra+=item('BIG中スイカ',`${v('sw')}回`,`出現確率 ${rateOdds(v('sw'),ownBB*20)}`);
   extra+=item('REGサイドランプ',`${['sBlue','sYellow','sGreen','sRed','sRainbow'].reduce((a,id)=>a+v(id),0)}回`,`色別：${colors(['sBlue','sYellow','sGreen','sRed','sRainbow'],['青','黄','緑','赤','虹'])}`);
   extra+=item('REG後フェザー',`${['rfBlue','rfYellow','rfGreen','rfRed','rfRainbow'].reduce((a,id)=>a+v(id),0)}回`,`色別：${colors(['rfBlue','rfYellow','rfGreen','rfRed','rfRainbow'],['青','黄','緑','赤','虹'])}`);
   extra+=item('BIG後フェザー',`${['bfBlue','bfYellow','bfGreen','bfRed','bfRainbow'].reduce((a,id)=>a+v(id),0)}回`,`色別：${colors(['bfBlue','bfYellow','bfGreen','bfRed','bfRainbow'],['青','黄','緑','赤','虹'])}`);
