@@ -123,7 +123,7 @@ function run(){
  const ownG=Math.max(0,g-v('sg')),ownRB=Math.max(0,rb-v('srb'));
  if(v('sg')&&ownG>=500&&ownRB===0){score--;bad.push('着席後500G以上RBなし')}
  // ②の設定期待度を③の総合スコアに反映。設定判別を独立表示だけにしない。
- const p=probs(),m=M[key],sim=SIM[key],expectedSetting=p.reduce((a,x,i)=>a+x*Number(m.labels[i]==='V'?5:m.labels[i]),0)/100;
+ const p=probs(),m=M[key],sim=SIM[key],idx=p.indexOf(Math.max(...p)),expectedSetting=p.reduce((a,x,i)=>a+x*Number(m.labels[i]==='V'?5:m.labels[i]),0)/100;
  const predictedSetting=m.labels[Math.max(0,Math.min(m.labels.length-1,Math.round(expectedSetting)-1))];
  const expectedRtp=p.reduce((a,x,i)=>a+x*sim.rows[i].rtp,0)/100,high=p.slice(3).reduce((a,b)=>a+b,0);
  let settingAdj=0,settingReason='設定期待度による補正なし';
