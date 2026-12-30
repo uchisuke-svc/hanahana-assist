@@ -149,6 +149,7 @@ function buildSettings(){
  // 設定期待度を重みとして、機種別の設定RTPから理論機械割を算出する。
  // 期待設定の丸め値から逆算せず、各設定の確率×機械割を直接加重平均する。
  const expectedSetting=p.reduce((sum,x,i)=>sum+x*Number(m.labels[i]==='V'?5:m.labels[i]),0)/100;
+ const predictedSetting=m.labels[Math.max(0,Math.min(m.labels.length-1,Math.round(expectedSetting)-1))];
  const rtpRows=SIM[key].rows;
  const expectedRtp=p.reduce((sum,x,i)=>sum+x*rtpRows[i].rtp,0)/100;
  const totalG=v('g');
